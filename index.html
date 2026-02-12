@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eres mi San Valentín ❤️</title>
+    <style>
+        /* Importamos una letra cursiva bonita */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            /* Degradado con tus colores: Negro, Rojo y Rosa */
+            background: linear-gradient(135deg, #000000, #b20000, #ff66b2);
+            font-family: 'Dancing Script', cursive; /* Letra cursiva */
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.7); /* Fondo oscuro semitransparente */
+            padding: 20px;
+            border-radius: 25px;
+            border: 3px solid #ff0000; /* Borde rojo */
+            box-shadow: 0 0 20px #ff66b2; /* Brillo rosa */
+            max-width: 90%;
+        }
+
+        .images-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid #fff;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-shadow: 2px 2px #000;
+            margin: 10px 0;
+        }
+
+        .btns {
+            margin-top: 20px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #si-btn {
+            background-color: #ff0000; /* Rojo */
+            color: white;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        #no-btn {
+            background-color: #000000; /* Negro */
+            color: white;
+            border: 1px solid white;
+            position: absolute;
+        }
+
+        /* Estilo para la pantalla de éxito */
+        .hidden { display: none; }
+        
+        #celebracion h1 { color: #ff66b2; }
+    </style>
+</head>
+<body>
+
+    <div id="main-card" class="container">
+        <div class="images-row">
+            <img src="https://i.pinimg.com/736x/07/74/48/0774488b1368f5c38662660d268d80f7.jpg" alt="Junior H">
+            <img src="https://i.pinimg.com/736x/21/54/22/2154226f1127022d259544957e879008.jpg" alt="Spiderman">
+        </div>
+        
+        <h1>¿Quieres ser mi San Valentín chokis? ❤️</h1>
+        
+        <div class="btns">
+            <button id="si-btn" onclick="celebrar()">Sí</button>
+            <button id="no-btn" onmouseover="mover(this)" onclick="mover(this)">No</button>
+        </div>
+    </div>
+
+    <div id="celebracion" class="container hidden">
+        <h1>¡Sabía que nunca me dirias que no! 😻 💤 </h1>
+        <p style="font-size: 1.5rem;">"Yo voy a amarte..." - Junior H</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1bmN6am5ic2Z6Znd6am5ic2Z6Znd6am5ic2Z6Znd6am5ic2Z6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lH4ADRtAYnGsLe/giphy.gif" style="width: 200px;">
+    </div>
+
+    <script>
+        function mover(btn) {
+            // El botón "No" huye por toda la pantalla
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        function celebrar() {
+            document.getElementById('main-card').classList.add('hidden');
+            document.getElementById('celebracion').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
